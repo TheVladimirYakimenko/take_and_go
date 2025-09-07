@@ -1,0 +1,29 @@
+{% extends 'main_template.html' %}
+
+
+{% block title %}
+    Кофейня Take&Go
+{% endblock %}
+
+
+{% block content %}
+    <main>
+        <section class="central-image"></section>
+        <section class="recommendations">
+            <h3>Рекомендуем попробовать.</h3>
+            <div class="cards">
+                {% for product in recommended_products %}
+                    {% include 'take_and_go/includes/product_card.html' %}
+                {% endfor %}
+            </div>
+        </section>
+        <section class="map">
+            <h3>Где встретимся?</h3>
+            <div class="map_div">
+                <a href="https://yandex.ru/maps/35/krasnodar/search/%D0%9A%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B8/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">Кофейни в Краснодаре</a>
+                <a href="https://yandex.ru/maps/35/krasnodar/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:14px;">Краснодар</a>
+                <iframe src="https://yandex.ru/map-widget/v1/?filter=alternate_vertical%3ARequestWindow&ll=38.991027%2C45.050757&mode=search&sctx=ZAAAAAgBEAAaKAoSCTNt%2F8pKf0NAEWrcm98whUZAEhIJj3IwmwDDzj8RDMo0mlyMuT8iBgABAgMEBSgKOABAI0gBYkZyZWFycj1zY2hlbWVfTG9jYWwvR2VvdXBwZXIvQWR2ZXJ0cy9SZWFycmFuZ2VCeUF1Y3Rpb24vQ2FjaGUvRW5hYmxlZD0xagJydZ0BzczMPaABAKgBAL0BLiOi6cIBlwGR6peXxgaY7c6Y5AOapI%2BFyAK9qsmJ0AaPv5HyBZW51ZuUupjZjAHh3OjR%2BASNv7yUkQPf2pGq%2BgSB%2F56EiQWT2eLWsASKg7m0BvDf2Lw67522hbQF043K1K8CpILi96kE18ed7NwBifCToK8C7oLj2O4D8e%2FmkrEGh8j8quUE5qe174MB09%2F%2BiLMDkMLrg7cBtcWul4AFggIO0JrQvtGE0LXQudC90LiKAgszNTE5MzExNDkzN5ICAJoCDGRlc2t0b3AtbWFwc6oCxAEyMzYwNzI5MzcyMDcsODQxMDgyNDk5NTMsMjQwMDg1NzAxNTEzLDY2OTg4NTk0MTAzLDIwMDk1OTc1NDQ3OSw0ODgxNDM5NTUyNywxNzAxODgzMzQyMTksMTMxNjc3NDQyMzcsMTMwMjczMTU0OTA1LDM1MTM5ODUyNDE5LDE2OTU0OTk1NzQyLDE2NTczNTk5MDQwMCwyMjk2NzY4OTAzOCwzOTM3MTI2NjI0LDUyODU5ODQyNDk3LDQyMzkzMjE3NDkx2gIoChIJ3sZmR6qBQ0ARIhRjhsaHRkASEgkAczCbAMPOPxEAzDSaXIy5P%2BACAQ%3D%3D&sll=38.991027%2C45.050757&source=serp_navig&sspn=0.079278%2C0.032915&text=%D0%9A%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B8&z=14.6" width="1140" height="530" frameborder="0" allowfullscreen="true"></iframe>
+            </div>
+        </section>
+    </main>
+{% endblock %}

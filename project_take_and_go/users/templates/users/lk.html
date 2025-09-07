@@ -1,0 +1,60 @@
+{% extends 'main_template.html' %}
+{% load default_avatar %}
+
+
+{% block title %}
+    Личный кабинет
+{% endblock %}
+
+
+{% block content %}
+<main class="user-profile">
+    <section class="profile-container">
+        <form method="post" enctype="multipart/form-data" class="profile-form">
+            {% csrf_token %}
+
+            <div class="profile-left">
+                <div class="avatar-wrapper">
+                    {% if user.avatar %}
+                        <img src="{{ user.avatar.url }}" alt="Аватар пользователя" class="avatar-img">
+                    {% else %}
+                        <img src="{% get_default_avatar user %}" alt="Аватар пользователя" class="avatar-img">
+                    {% endif %}
+                </div>
+
+                <div class="avatar-buttons">
+                    <label class="upload-btn">
+                        {{ form.avatar }} Загрузить фото
+                    </label>
+                    
+                    <button type="submit" name="delete_avatar" value="true" class="delete-btn">
+                        Удалить фото
+                    </button>
+
+                    <div class="btn-wrapper">
+                        <a href="{% url 'logout' %}"><div class="logout-btn">Выйти</div></a>
+                        <a href="{% url 'delete_user' %}"><div class="delete-user-btn">Удалить</div></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-right">
+                
+                {% for field in form %}
+                    {% if not forloop.last %}
+                        <div class="form-group">
+                            {{ field.label_tag }}
+                            {{ field }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+                <div class="form-actions">
+                    <button type="submit" class="save-btn">Сохранить изменения</button>
+                </div>
+
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

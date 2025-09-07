@@ -1,0 +1,15 @@
+{% load static %}
+
+<nav class="nav-bar">
+  <ul class="nav-left">
+    <li><a href="{% url 'lk' %}">ЛИЧНЫЙ КАБИНЕТ</a></li>
+    <li><a href="{% url 'assortment' %}">АССОРТИМЕНТ</a></li>
+  </ul>
+  <div class="logo">
+    <a href="{% url 'index' %}"><img src="{% static 'take_and_go/images/logo-01.png' %}" alt="Логотип"></a>
+  </div>
+  <ul class="nav-right">
+    <li><a href="{% url 'order' %}">СДЕЛАТЬ ЗАКАЗ</a></li>
+    <li><a href="{% url 'forum' %}">ОБСУЖДЕНИЕ</a></li>
+  </ul>
+</nav>

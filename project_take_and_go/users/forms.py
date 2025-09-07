@@ -1,0 +1,54 @@
+from django import forms
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm, PasswordChangeForm
+from django.contrib.auth import get_user_model
+from .models import User
+
+
+
+class EditProfileForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'gender', 'date_birth', 'email', 'telegram', 'avatar']
+        widgets = {
+            'avatar': forms.FileInput(attrs={'hidden': 1}),
+            'gender': forms.Select(attrs={'empty_label': 'Не указано'})
+        }
+        
+    
+
+class LoginForm(AuthenticationForm):
+    username = forms.CharField(label='Логин / E-mail', widget=forms.TextInput())
+    password = forms.CharField(label='Пароль', widget=forms.PasswordInput())
+
+
+class RegisterForm(UserCreationForm):
+    username = forms.CharField(label='Логин', widget=forms.TextInput())
+    password1 = forms.CharField(label='Пароль', widget=forms.PasswordInput())
+    password2 = forms.CharField(label='Повторите пароль', widget=forms.PasswordInput())
+
+    error_messages = {
+        'password_mismatch': ('Пароли не совпадают'),
+    }
+
+
+    class Meta:
+        model = get_user_model()
+        fields = ['username', 'first_name', 'last_name', 'email', 'password1', 'password2']
+        labels = {
+            'email': 'E-mail',
+            'first_name': 'Имя',
+            'last_name': 'Фамилия'
+        }
+    
+
+    def clean_email(self):
+        email = self.cleaned_data['email']
+        if get_user_model().objects.filter(email=email).exists():
+            raise forms.ValidationError('Пользователь с таким e-mail существует.')
+        return email
+
+
+class ChangePasswordForm(PasswordChangeForm):
+    old_password = forms.CharField(label='Текущий пароль', widget=forms.PasswordInput())
+    new_password1 = forms.CharField(label='Новый пароль', widget=forms.PasswordInput())
+    new_password2 = forms.CharField(label='Подтверждение пароля', widget=forms.PasswordInput())

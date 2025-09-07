@@ -1,0 +1,18 @@
+<div class="product_card">
+        <div class="image-wrapper">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            
+            <div class="overlay">
+                <p class="descr">{{ product.descr|truncatechars:120 }}</p>
+                {% if product.available %}
+                    <button class="btn">В корзину</button>
+                {% else %}
+                    <button class="btn disabled" disabled>Нет в наличии</button>
+                {% endif %}
+            </div>
+        </div>
+        <div class="info">
+            <a href="{% url 'product' product.slug %}">{{ product.name }}, {{ product.weight }} мл.</a>
+            <p class="price">{{ product.price }} ₽</p>
+        </div>
+</div>

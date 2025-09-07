@@ -1,0 +1,18 @@
+{% extends 'main_template.html' %}
+
+
+{% block title %}
+    Удаление пользователя
+{% endblock %}
+
+
+{% block content %}
+    <div class="form-page">
+        <form class="form-card" method="post">
+            {% csrf_token %}
+            <h2>Удаление профиля</h2>
+            <h6>Вы уверены в своем решении?</h6>
+            <button type="submit" name="delete_user" value="true" class="btn-form">Подтвердить</button>
+        </form>
+    </div>
+{% endblock %}

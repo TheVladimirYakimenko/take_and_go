@@ -1,0 +1,48 @@
+{% extends 'main_template.html' %}
+
+
+{% block title %}
+    Ассортимент
+{% endblock %}
+
+
+{% block content %}
+    <main class="assortment_page">
+        <form class="search_bar" action="">
+            {% for field in form %}
+                {{ field }}
+            {% endfor %}
+            <button>Найти</button>
+        </form>
+
+        <section class="search_result">
+            <div class="cards">
+                {% for product in products %}
+                    {% include 'take_and_go/includes/product_card.html' %}
+                {% endfor %}
+            </div>
+        </section>
+        
+        <section class="paginator_bar">
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}" class="page-link arrow">←</a>
+                {% endif %}
+
+                {% for page in paginator.page_range %}
+                    {% if page == page_obj.number %}
+                        <span class="page-link current">{{ page }}</span>
+                    {% elif page == page_obj.number|add:'-3' or page == page_obj.number|add:'3' %}
+                        <span class="page-link dots">…</span>
+                    {% else %}
+                        <a href="?page={{ page }}" class="page-link">{{ page }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" class="page-link arrow">→</a>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+{% endblock %}

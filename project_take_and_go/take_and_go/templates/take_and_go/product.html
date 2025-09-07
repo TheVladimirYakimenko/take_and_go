@@ -1,0 +1,62 @@
+{% extends 'main_template.html' %}
+
+
+{% block title %}
+    {{ product.name }}
+{% endblock %}
+
+
+{% block content %}
+    <div class="product-detail-container">
+        <div class="product-image-block">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        </div>
+
+        <div class="product-info-block">
+            <h2>{{ product.name }}</h2>
+            <p class="description">{{ product.descr }}</p>
+
+            {% if product.weight %}
+                <p><strong>Вес / Объём:</strong> {{ product.weight }} мл</p>
+            {% endif %}
+
+            <p><strong>Цена:</strong> <span class="price">{{ product.price }} ₽</span></p>
+
+            {% if product.rating %}
+                <p><strong>Рейтинг:</strong> {{ product.rating }}/100</p>
+            {% endif %}
+
+            <p>
+                <strong>Наличие:</strong>
+                {% if product.available %}
+                    <span class="available in-stock">В наличии</span>
+                {% else %}
+                    <span class="available out-of-stock">Нет в наличии</span>
+                {% endif %}
+            </p>
+
+            {% if product.tags.all %}
+                <p><strong>Теги:</strong><br>
+                    {% for tag in product.tags.all %}
+                        <span class="product-tag">{{ tag.name }}</span>
+                    {% endfor %}
+                </p>
+            {% endif %}
+
+            {% if product.available %}
+                <button class="btn">В корзину</button>
+            {% else %}
+                <button class="btn disabled" disabled>Нет в наличии</button>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="recommendations">
+        <h3>Рекомендуем попробовать.</h3>
+        <div class="cards">
+            {% for product in recommended_products %}
+                {% include 'take_and_go/includes/product_card.html' %}
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "project_take_and_go",
+            "type": "python",
+            "request": "launch",
+            "stopOnEntry": false,
+            "program": "C:/Work/Dev/take_and_go/project_take_and_go/manage.py",
+            "args": [
+                "runserver",
+                "--no-color",
+                "--noreload"
+            ],
+            "redirectOutput": true,
+        }
+    ]
+}
